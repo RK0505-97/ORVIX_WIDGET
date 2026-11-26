@@ -1,0 +1,49 @@
+{
+  "symbols": [
+    {
+      "symbol": "GOLDM_05122026",
+      "name": "GOLDM 05DEC26 FUT",
+      "Exchange": "MCX",
+      "securityID": "575011",
+      "source": "orvix_websocket",
+      "url": "wss://wss.orvixtech.com:15208",
+      "currency": "₹"
+    },
+    {
+      "symbol": "RELIANCE_EQ",
+      "name": "RELIANCE_EQ",
+      "Exchange": "NSECM",
+      "securityID": "2885",
+      "source": "orvix_websocket",
+      "url": "wss://wss.orvixtech.com:15208",
+      "currency": "₹"
+    },
+    {
+      "symbol": "SBIN_EQ",
+      "name": "SBIN_EQ",
+      "Exchange": "NSECM",
+      "securityID": "3045",
+      "source": "orvix_websocket",
+      "url": "wss://wss.orvixtech.com:15208",
+      "currency": "₹"
+    },
+    {
+      "symbol": "Nifty 50",
+      "name": "Nifty 50",
+      "Exchange": "NSECM",
+      "securityID": "Nifty 50",
+      "source": "orvix_websocket",
+      "url": "wss://wss.orvixtech.com:15208",
+      "currency": "₹"
+    },
+    {
+      "symbol": "CLE",
+      "name": "CLE",
+      "Exchange": "CQG",
+      "securityID": "F.US.CLEG27",
+      "source": "orvix_websocket",
+      "url": "wss://wss.orvixtech.com:15208",
+      "currency": "$"
+    }
+  ]
+}

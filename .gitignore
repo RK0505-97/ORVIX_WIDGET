@@ -1,0 +1,8 @@
+.build-venv/
+build/
+__pycache__/
+*.py[cod]
+widget_state.json
+dist/*
+!dist/MarketWidget.exe
+!dist/symbols.json
