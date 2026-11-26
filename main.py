@@ -91,6 +91,7 @@ class StockWidget:
         self.live_results = queue.Queue()
         self.feed_stops = {}
         self.feed_threads = {}
+        self.latest_quotes = {}
         self.rows = {}
         self.state_path = APP_DIR / "widget_state.json"
         saved_state = self.load_state()
@@ -201,13 +202,23 @@ class StockWidget:
                 change.pack(side="left", padx=(7, 0))
                 self.rows[symbol] = {"frame": row, "name": name, "price": price, "change": change}
                 self.bind_drag(row)
+                quote = self.latest_quotes.get(symbol)
+                if quote:
+                    self.show_quote(symbol, quote)
         self.root.update_idletasks()
         required_height = 45 + 22 * max(1, len(self.selected_symbols))
         self.root.minsize(285, required_height)
         if fit_height or self.root.winfo_height() < required_height:
             x, y = self.root.winfo_x(), self.root.winfo_y()
+            virtual_x = self.root.winfo_vrootx()
+            virtual_y = self.root.winfo_vrooty()
+            virtual_right = virtual_x + self.root.winfo_vrootwidth()
+            virtual_bottom = virtual_y + self.root.winfo_vrootheight()
+            width = max(285, self.root.winfo_width())
+            x = min(max(x, virtual_x), max(virtual_x, virtual_right - width))
+            y = min(max(y, virtual_y), max(virtual_y, virtual_bottom - required_height))
             self.root.geometry(
-                f"{max(285, self.root.winfo_width())}x{required_height}{x:+d}{y:+d}"
+                f"{width}x{required_height}{x:+d}{y:+d}"
             )
 
     def refresh_quotes(self):
@@ -220,11 +231,9 @@ class StockWidget:
                     self.show_quote(symbol, self.provider.get_quote(symbol, instrument))
                 except KeyError:
                     self.show_error(symbol, "No demo quote configured")
-        for symbol, stop_event in list(self.feed_stops.items()):
-            if symbol not in self.selected_symbols:
-                stop_event.set()
 
     def show_quote(self, symbol: str, quote: dict):
+        self.latest_quotes[symbol] = quote
         row = self.rows.get(symbol)
         if not row:
             return
@@ -305,6 +314,8 @@ class StockWidget:
         try:
             while True:
                 symbol, quote, error = self.live_results.get_nowait()
+                if quote:
+                    self.latest_quotes[symbol] = quote
                 if symbol not in self.selected_symbols:
                     continue
                 if error:
