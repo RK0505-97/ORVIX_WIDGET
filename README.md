@@ -2,6 +2,14 @@
 
 A compact floating desktop widget for checking selected stocks or futures contracts. On first run it shows only the first instrument in `symbols.json`; add other rows through the right-click chooser. Live instruments stream quotes over the Orvix WebSocket; demo entries use placeholder data.
 
+## Preview
+
+![Market widget with multiple quote rows](screenshots/widget-preview.svg)
+
+Right-click the widget to select which mapped symbols appear:
+
+![Right-click symbol chooser](screenshots/symbol-chooser.svg)
+
 ## Run
 
 Install Python 3 for Windows with **tcl/tk support** enabled, then double-click `launch.bat`. The launcher installs the WebSocket dependency from `requirements.txt` on first run. To install it manually, run `python -m pip install -r requirements.txt`, then `python main.py`.

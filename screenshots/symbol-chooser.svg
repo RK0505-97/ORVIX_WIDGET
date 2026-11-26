@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="440" viewBox="0 0 1000 440" role="img" aria-labelledby="title desc">
+  <title id="title">Symbol chooser preview</title>
+  <desc id="desc">Right-click symbol chooser listing mapped instruments with clearly visible checkboxes.</desc>
+  <defs><filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#000" flood-opacity=".32"/></filter></defs>
+  <rect width="1000" height="440" rx="20" fill="#111827"/>
+  <circle cx="130" cy="50" r="150" fill="#0e7490" opacity=".10"/>
+  <g filter="url(#shadow)" transform="translate(320 34)">
+    <rect width="360" height="372" rx="12" fill="#20242d" stroke="#4b5563"/>
+    <text x="22" y="38" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700">Choose symbols</text>
+    <path d="M18 54h324" stroke="#3b4350"/>
+    <g font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#f1f5f9">
+      <rect x="22" y="75" width="19" height="19" rx="3" fill="#fff" stroke="#cbd5e1"/><path d="m26 84 4 4 8-9" fill="none" stroke="#1677d2" stroke-width="2.6"/>
+      <text x="55" y="92">GOLDM 05DEC26 FUT</text>
+      <rect x="22" y="122" width="19" height="19" rx="3" fill="#fff" stroke="#cbd5e1"/><path d="m26 131 4 4 8-9" fill="none" stroke="#1677d2" stroke-width="2.6"/>
+      <text x="55" y="139">Nifty 50</text>
+      <rect x="22" y="169" width="19" height="19" rx="3" fill="#fff" stroke="#cbd5e1"/>
+      <text x="55" y="186">RELIANCE</text>
+      <rect x="22" y="216" width="19" height="19" rx="3" fill="#fff" stroke="#cbd5e1"/>
+      <text x="55" y="233">SBIN</text>
+      <rect x="22" y="263" width="19" height="19" rx="3" fill="#fff" stroke="#cbd5e1"/>
+      <text x="55" y="280">CLE</text>
+    </g>
+    <path d="M18 307h324" stroke="#3b4350"/>
+    <text x="22" y="345" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="14">Changes are saved automatically</text>
+  </g>
+</svg>
